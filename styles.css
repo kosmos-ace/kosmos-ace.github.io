@@ -1,7 +1,12 @@
 /* ANIMATIONS */
-@keyframes Text_FadeIn {
+@keyframes FadeIn {
 	from {opacity: 0;}
 	to {opacity: 1;}
+}
+
+@keyframes MoveDown10px {
+	from {transform: translateY(-10px);}
+	to {transform: translateY(0);}
 }
 /* MAIN */
 body {
@@ -33,6 +38,7 @@ h2 {
 
 /* Miku PFP */
 .div_mikupfp {
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
     width: 20rem;
 	margin-left: 5vw;
 	margin-top: 5vh;
@@ -43,6 +49,7 @@ h2 {
 	filter: drop-shadow(0 0 10px #666666);
 }
 .div_mikupfp a {
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 	display: block;
 	line-height: 0;
 	clip-path: circle(50%);
@@ -66,14 +73,14 @@ h2 {
 	margin-left: 20px;
 }
 .div_nameAndDescription h1 {
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 	font-size: 110px;
 	text-shadow: 0 0 3px #000000;
 	line-height: 0.9;
 }
 .div_nameAndDescription h2 {
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 	font-size: 30px;
 	line-height: 0.9;
 	margin-left: 5px;
 }
-
-
