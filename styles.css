@@ -1,0 +1,26 @@
+/* ANIMATIONS */
+
+/* MAIN */
+body {
+	background: linear-gradient(to bottom, #eeffff, #ccffff);
+	background-repeat: no-repeat;
+	min-height: 100vh;
+	margin: 0;
+}
+
+/* ELEMENT SPECIFIC */
+.div_mikupfp {
+	padding-left: 5vw;
+	padding-top: 5vw;
+}
+
+.mikupfp {
+	width: 12.5vw;
+	border-radius: 50%;
+	box-shadow: 0 0 25px #999999;
+	transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
+}
+.mikupfp:hover {
+	transform: scale(1.02) rotate(1deg);
+	cursor: pointer;
+}
