@@ -7,16 +7,24 @@
 	<link rel="icon" href="./favicon.png">
 	<link rel="stylesheet" href="./styles.css">
 	<script src="./main.js"></script>
+
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Montserrat:wght@900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-	
 </head>
 <!-- HEAD -->
 
 <!-- BODY -->
 <body>
+	<!-- song -->
+	<audio id="song" autoplay>
+		<source  src="./audio/Triple Baka.mp3">
+		<script>
+			document.getElementById("song").volume = 0.025;
+		</script>
+	</audio>
+
 	<!-- pfp and name-->
 	<div class="nameplate">
 		<div class="div_mikupfp">
@@ -52,9 +60,10 @@
 	</div>
 	<div class="socialmedias_circle"></div>
 
-	<!-- miku happy bottom right -->
+	<!-- miku happy bottom right w/ song-->
 	<img class="mikuhappy1" src="./images/mikuhappy1.png" draggable="false">
-
+	<h1 class="nowplaying">now playing: Triple Baka (LamazeP)</h1>
+	
 	<!-- miku sitting - above textbox -->
 	<img class="mikusitting1" src="./images/mikusitting1.png" draggable="false">
 

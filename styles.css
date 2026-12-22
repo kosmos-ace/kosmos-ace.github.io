@@ -232,10 +232,21 @@ img {
 .mikuhappy1 {
 	animation: JaggedRotation 0.5s steps(1, end) infinite, FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 	position: absolute;
-	bottom: -20px;
+	bottom: -0px;
 	right: 0px;
 	width: 30rem;
 	filter: drop-shadow(0 0 3px #000000);
+	z-index: 1234567890;
+}
+
+/*nowplaying*/
+.nowplaying {
+	animation: FadeIn 0.5s ease, MoveDown10px 0.25s ease;
+	position: absolute;
+	font-size: 20px;
+	bottom: 20px;
+	right: 35px;
+	width: fit-content;
 	z-index: 1234567890;
 }
 
