@@ -8,6 +8,11 @@
 	from {transform: translateY(-10px);}
 	to {transform: translateY(0);}
 }
+
+@keyframes IdleFloat {
+	0%, 100% {transform: translateY(3px);}
+	50% {transform: translateY(-3px);}
+}
 /* MAIN */
 body {
 	background: linear-gradient(to bottom, #eeffff, #ccffff);
@@ -39,33 +44,37 @@ h2 {
 /* Miku PFP */
 .div_mikupfp {
 	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
+	transition: filter 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
+	filter: drop-shadow(0 0 10px #999999);
+
     width: 20rem;
 	margin-left: 5vw;
 	margin-top: 5vh;
-	transition: filter 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
-	filter: drop-shadow(0 0 10px #999999);
 }
 .div_mikupfp:hover {
 	filter: drop-shadow(0 0 10px #666666);
 }
 .div_mikupfp a {
 	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
+	transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
+	clip-path: circle(50%);
+
 	display: block;
 	line-height: 0;
-	clip-path: circle(50%);
-	transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
 }
 .div_mikupfp a:hover {
 	transform: scale(1.02);
-	cursor: pointer;
 }
 .mikupfp {
 	width: 100%;
 	border-radius: 50%;
 }
 
+
 /* Name and Description */
 .div_nameAndDescription {
+	animation: IdleFloat 4s infinite cubic-bezier(0.9, 0.3, 0.3, 0.9);
+
 	display: flex;
     flex-direction: column;
     justify-content: center;
@@ -78,6 +87,7 @@ h2 {
 	text-shadow: 0 0 3px #000000;
 	line-height: 0.9;
 }
+
 .div_nameAndDescription h2 {
 	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 	font-size: 30px;
