@@ -6,7 +6,7 @@
 	<title>acekosmos</title>
 	<link rel="icon" href="./favicon.png">
 	<link rel="stylesheet" href="./styles.css">
-	<script src="./main.js"></script>
+	<script src="./main.js" defer></script>
 
 	<!-- Fonts -->
 	<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,8 +18,8 @@
 <!-- BODY -->
 <body>
 	<!-- song -->
-	<audio id="song" autoplay>
-		<source  src="./audio/Triple Baka.mp3">
+	<audio id="song" loop autoplay>
+		<source src="./audio/Triple Baka.mp3">
 		<script>
 			document.getElementById("song").volume = 0.025;
 		</script>
@@ -62,11 +62,15 @@
 
 	<!-- miku happy bottom right w/ song-->
 	<img class="mikuhappy1" src="./images/mikuhappy1.png" draggable="false">
+	<button class="mutebtn" onclick="MuteButton();">
+		<img id="mutebtnimg" src="./images/Mute_Icon.png">
+	</button>
 	<h1 class="nowplaying">now playing: Triple Baka (LamazeP)</h1>
-	
+
 	<!-- miku sitting - above textbox -->
 	<img class="mikusitting1" src="./images/mikusitting1.png" draggable="false">
 
+	<!-- textbox -->
 	<div class="informationtextbox">
 		
 	</div>

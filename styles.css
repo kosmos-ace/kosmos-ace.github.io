@@ -245,10 +245,27 @@ img {
 	position: absolute;
 	font-size: 20px;
 	bottom: 20px;
-	right: 35px;
+	right: 4.5rem;
 	width: fit-content;
 	z-index: 1234567890;
+	line-height: 1;
 }
+
+.mutebtn {
+	animation: FadeIn 0.5s ease, MoveDown10px 0.25s ease;
+	position: absolute;
+	height: 30px;
+	width: 30px;
+	bottom: 15px;
+	right: 35px;
+	z-index: 1234567891;
+	cursor: pointer;
+}
+
+.mutebtn img {
+	width: 100%;
+}
+
 
 /*mikusitting on textbox*/
 .mikusitting1 {

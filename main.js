@@ -33,9 +33,31 @@ console.log(`⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀�
 	⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠟⠁⠀⠀⠀⢰⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠁⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿
 `);
 
+// audio check //
+let audio = document.getElementById("song");
+let buttonIcon = document.getElementById("mutebtnimg");
+buttonIcon.src = (audio.paused || audio.muted)
+	? "./images/Mute_Icon.png"
+	: "./images/Playing_Icon.png";
+
+
+// Discord Icon //
 function CopyDiscordUsername() {
 	let discordusername = "acekosmos.";
 	navigator.clipboard.writeText(discordusername);
 	console.log("'" + discordusername + "' copied to clipboard!");
 	alert("Copied username to clipboard!");
+}
+
+// Mute Btn //
+function MuteButton() {
+	if (audio.paused) {
+		audio.play();
+	} else {
+		audio.muted = !audio.muted;
+	}
+
+	buttonIcon.src = audio.muted
+		? "./images/Mute_Icon.png"
+		: "./images/Playing_Icon.png";
 }
