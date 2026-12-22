@@ -37,14 +37,13 @@ console.log(`⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀�
 let audio = document.getElementById("song");
 let buttonIcon = document.getElementById("mutebtnimg");
 
-if (audio.paused) {
-	audio.play;
+function updateButtonIcon() {
+	buttonIcon.src = (audio.paused || audio.muted)
+		? "./images/Mute_Icon.png"
+		: "./images/Playing_Icon.png";
 }
-console.log(audio.paused, audio.muted);
-buttonIcon.src = (audio.paused || audio.muted)
-	? "./images/Mute_Icon.png"
-	: "./images/Playing_Icon.png";
-
+updateButtonIcon();
+audio.addEventListener("playing", updateButtonIcon);
 
 // Discord Icon //
 function CopyDiscordUsername() {
