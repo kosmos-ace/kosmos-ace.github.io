@@ -19,6 +19,11 @@
 	50% { transform: rotate(1.5deg); }
 }
 
+@keyframes TextboxBackground {
+	0%, 100% {background-size: 100% 100%;}
+	50% {background-size: 200% 200%;}
+}
+
 /* MAIN */
 body {
     min-height: 100vh;
@@ -36,7 +41,8 @@ button {
 	border: 0;
 	background: none;
 }
-h1, h2, h3, h4, h5, h6 {
+
+h1, h2, h3, h4, h5, h6, p {
     margin: 0;
     padding: 0;
     font-family: "JetBrains Mono";
@@ -58,6 +64,7 @@ img {
 .nameplate {
     display: flex;
     align-items: stretch;
+	width: fit-content;
 }
 
 .div_mikupfp {
@@ -119,9 +126,21 @@ img {
     top: 0;
     left: calc(5vw + 10rem);
     width: 10rem;
-    height: 100vh;
-    background: linear-gradient(to bottom, #bbffff, #ccffff);
+    height: 47rem;
+    background-color: #bbffff;
     transform: translateX(-50%);
+}
+.socialmedias_circle {
+    animation: FadeIn 1s ease;
+    position: absolute;
+    top: 42rem;
+    left: calc(5vw + 10rem);
+    width: 10rem;
+	height: 10rem;
+	border-radius: 50%;
+    background-color: #bbffff;
+    transform: translateX(-50%);
+	z-index: -1;
 }
 
 /* github */
@@ -153,6 +172,7 @@ img {
 
 /* discord */
 .socialmedias_discordwrapper {
+	animation: MoveDown10px 1s ease, FadeIn 1s ease;
     width: 7.2rem;
     height: 7.2rem;
     margin-left: 1.45rem;
@@ -181,11 +201,65 @@ img {
     cursor: pointer;
 }
 
+/* roblox */
+.socialmedias_robloxwrapper {
+    width: 7.2rem;
+    height: 7.2rem;
+    margin-top: 1.5rem;
+    margin-left: 1.5rem;
+    filter: drop-shadow(0 0 25px #BBBBBB);
+}
+.socialmedias_roblox {
+    animation: MoveDown10px 1s ease, FadeIn 1s ease;
+    display: block;
+    width: 100%;
+    height: 100%;
+    clip-path: circle(50%);
+    line-height: 0;
+    transition: transform 0.15s ease;
+}
+.socialmedias_roblox:hover {
+    transform: scale(1.03) rotate(1deg);
+}
+.socialmedias_robloxicon {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: white;
+}
+
 /*mikuhappy*/
 .mikuhappy1 {
-	animation: JaggedRotation 0.5s steps(1, end) infinite;
+	animation: JaggedRotation 0.5s steps(1, end) infinite, FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 	position: absolute;
 	bottom: -20px;
 	right: 0px;
 	width: 30rem;
+	filter: drop-shadow(0 0 3px #000000);
+	z-index: 1234567890;
+}
+
+/*mikusitting on textbox*/
+.mikusitting1 {
+	animation: MoveDown10px 1s ease, FadeIn 0.5s ease;
+	position: absolute;
+	width: 25rem;
+	top: 2rem;
+	left: 46rem;
+	filter: drop-shadow(0 0 2px #000000);
+	z-index: 1;
+}
+
+/* textbox */
+.informationtextbox {
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
+	background: #eaffff;
+	position: absolute;
+	width: 25rem;
+	height: 45rem;
+	top: 22rem;
+	left: 56rem;
+	border-radius: 15px;
+	border-color: #000000;
+	border: 4px dashed #bae3e0;
 }
