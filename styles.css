@@ -24,6 +24,13 @@
 	50% {background-size: 200% 200%;}
 }
 
+@keyframes Rotate {
+	0% {transform: rotate(0deg);}
+	25% {transform: rotate(90deg);}
+	50% {transform: rotate(180deg);}
+	75% {transform: rotate(270deg);}
+	100% {transform: rotate(360deg);}
+}
 /* MAIN */
 body {
     min-height: 100vh;
@@ -268,12 +275,12 @@ img {
 
 
 /*mikusitting on textbox*/
-.mikusitting1 {
-	animation: MoveDown10px 1s ease, FadeIn 0.5s ease;
+.mikusitting {
+	animation: MoveDown10px 1s ease, FadeIn 1s ease;
 	position: absolute;
-	width: 25rem;
+	width: 22rem;
 	top: 2rem;
-	left: 46rem;
+	left: 53rem;
 	filter: drop-shadow(0 0 2px #000000);
 	z-index: 1;
 }
@@ -290,4 +297,29 @@ img {
 	border-radius: 15px;
 	border-color: #000000;
 	border: 4px dashed #bae3e0;
+}
+.informationtextheading {
+	animation: IdleFloat 4s infinite cubic-bezier(0.3, 0.9, 0.9, 0.3), MoveDown10px 0.5s ease, FadeIn 0.5s ease;
+	font-size: 55px;
+	font-weight: 200;
+	filter: drop-shadow(0 0 3px #999999);
+	margin: 1rem;
+	margin-top: 0.5rem;
+}
+.bluestar {
+	animation: Rotate 2s linear infinite;
+	filter: drop-shadow(0 0 3px #999999);
+	position:absolute;
+	width: 4rem;
+	left: 76rem;
+	top: 23rem;
+}
+.bluestar2 {
+	animation: Rotate 2s linear infinite;
+	filter: drop-shadow(0 0 2px #aaffff);
+	position:absolute;
+	width: 3rem;
+	left: 76.5rem;
+	top: 23.5rem;
+	
 }
