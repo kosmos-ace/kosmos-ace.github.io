@@ -1,17 +1,20 @@
-/* ANIMATIONS */
+:root {
+	--u: min(1.2vw, 1rem);
+}
+
 @keyframes FadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+	from { opacity: 0; }
+	to { opacity: 1; }
 }
 
 @keyframes MoveDown10px {
-    from { transform: translateY(-10px); }
-    to { transform: translateY(0); }
+	from { transform: translateY(-10px); }
+	to { transform: translateY(0); }
 }
 
 @keyframes IdleFloat {
-    0%, 100% { transform: translateY(3px); }
-    50% { transform: translateY(-3px); }
+	0%, 100% { transform: translateY(3px); }
+	50% { transform: translateY(-3px); }
 }
 
 @keyframes JaggedRotation {
@@ -19,307 +22,291 @@
 	50% { transform: rotate(1.5deg); }
 }
 
-@keyframes TextboxBackground {
-	0%, 100% {background-size: 100% 100%;}
-	50% {background-size: 200% 200%;}
-}
-
 @keyframes Rotate {
-	0% {transform: rotate(0deg);}
-	25% {transform: rotate(90deg);}
-	50% {transform: rotate(180deg);}
-	75% {transform: rotate(270deg);}
-	100% {transform: rotate(360deg);}
-}
-/* MAIN */
-body {
-    min-height: 100vh;
-    margin: 0;
-    padding: 0;
-    background: linear-gradient(to bottom, #eeffff, #ccffff);
-    background-repeat: no-repeat;
-	overflow-y: hidden;
-	overflow-x: hidden;
+	from { transform: rotate(0deg); }
+	to { transform: rotate(360deg); }
 }
 
-button {
+* {
+	box-sizing: border-box;
 	margin: 0;
 	padding: 0;
-	border: 0;
-	background: none;
+}
+
+html {
+	min-height: 100%;
+	scrollbar-width: none;
+}
+
+body {
+	overflow-x: hidden;
+	overflow-y: auto;
+	background: linear-gradient(to bottom, #eeffff, #ccffff) no-repeat fixed;
 }
 
 h1, h2, h3, h4, h5, h6, p {
-    margin: 0;
-    padding: 0;
-    font-family: "JetBrains Mono";
+	font-family: "JetBrains Mono";
 }
 
 h1 {
-    font-weight: 300;
+	font-weight: 300;
 }
 
 h2 {
-    font-weight: 200;
+	font-weight: 200;
 }
 
 img {
 	user-select: none;
 }
 
-/* ELEMENT SPECIFICS */
-.nameplate {
-    display: flex;
-    align-items: stretch;
+button {
+	border: 0;
+	background: none;
+}
+
+.div_nameplate {
+	display: flex;
 	width: fit-content;
 }
 
 .div_mikupfp {
-    animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
-    z-index: 999999;
-    width: 20rem;
-    margin-top: 6rem;
-    margin-left: 6rem;
-    filter: drop-shadow(0 0 10px #999999);
-    transition: filter 0.15s cubic-bezier(0.2, 0.8, 0.2, 0.1);
-}
-.div_mikupfp:hover {
-    filter: drop-shadow(0 0 10px #666666);
-}
-.div_mikupfp a {
-    animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
-    display: block;
-    clip-path: circle(50%);
-    line-height: 0;
-    transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
-}
-.div_mikupfp a:hover {
-    transform: scale(1.02);
-}
-.mikupfp {
-    width: 100%;
-    border-radius: 50%;
+	position: relative;
+	z-index: 2;
+	width: calc(18 * var(--u));
+	margin-top: calc(4 * var(--u));
+	margin-left: calc(7 * var(--u));
+	filter: drop-shadow(0 0 10px #999999);
+	transition: filter 0.15s cubic-bezier(0.2, 0.8, 0.2, 0.1);
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 }
 
-/* Name and Handle */
+.div_mikupfp:hover {
+	filter: drop-shadow(0 0 10px #666666);
+}
+
+.div_mikupfp a {
+	display: block;
+	line-height: 0;
+	clip-path: circle(50%);
+	transition: transform 0.05s cubic-bezier(0.2, 0.8, 0.2, 0.1);
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
+}
+
+.div_mikupfp a:hover {
+	transform: scale(1.02);
+}
+
+.mikupfp {
+	width: 100%;
+	border-radius: 50%;
+}
+
 .div_nameAndDescription {
-    animation: IdleFloat 4s infinite cubic-bezier(0.9, 0.3, 0.3, 0.9);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    margin-top: 5rem;
-    margin-left: 1rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-top: calc(4 * var(--u));
+	margin-left: calc(1 * var(--u));
+	animation: IdleFloat 4s infinite cubic-bezier(0.9, 0.3, 0.3, 0.9);
 }
 
 .div_nameAndDescription h1 {
-    animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
-    font-size: 110px;
-    font-weight: 100;
-    line-height: 0.9;
-    text-shadow: 0 0 3px #000000;
+	font-size: calc(7.2 * var(--u));
+	font-weight: 100;
+	line-height: 0.9;
+	text-shadow: 0 0 3px #000000;
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 }
 
 .div_nameAndDescription h2 {
-    animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
-    margin-left: 5px;
-    font-size: 30px;
-    line-height: 0.9;
+	font-size: calc(2.2 * var(--u));
+	line-height: 0.9;
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 }
 
-/* SOCIAL MEDIAS*/
-.socialmedias {
-    animation: FadeIn 1s ease;
-    position: absolute;
-    top: 0;
-    left: 16rem;
-    width: 10rem;
-    height: 49rem;
-    background-color: #bbffff;
-    transform: translateX(-50%);
+.div_socialmedias {
+	position: absolute;
+	top: calc(13 * var(--u));
+	left: calc(11.5 * var(--u));
+	width: calc(9 * var(--u));
+	padding-top: calc(9 * var(--u));
+	border-radius: 0 0 999px 999px;
+	background: #bbffff;
+	animation: FadeIn 1s ease;
 }
-.socialmedias_circle {
-    animation: FadeIn 1s ease;
-    position: absolute;
-    top: 43.5rem;
-    left: 16rem;
-    width: 10rem;
-	height: 10rem;
+
+.div_socialmedias_githubwrapper,
+.div_socialmedias_discordwrapper,
+.div_socialmedias_robloxwrapper {
+	width: 70%;
+	aspect-ratio: 1;
+	margin: 15% auto;
+}
+
+.div_socialmedias a,
+.div_socialmedias button {
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: pointer;
+	transition: transform 0.15s ease;
+}
+
+.div_socialmedias a:hover,
+.div_socialmedias button:hover {
+	transform: scale(1.03) rotate(1deg);
+}
+
+.div_socialmedias img {
+	display: block;
+	width: 100%;
+	height: 100%;
 	border-radius: 50%;
-    background-color: #bbffff;
-    transform: translateX(-50%);
-	z-index: -1;
 }
 
-/* github */
-.socialmedias_githubwrapper {
-    width: 7rem;
-    height: 7rem;
-    margin-top: 27.5rem;
-    margin-left: 1.5rem;
-    filter: drop-shadow(0 0 25px #BBBBBB);
-}
-.socialmedias_github {
-    animation: MoveDown10px 1s ease, FadeIn 1s ease;
-    display: block;
-    width: 100%;
-    height: 100%;
-    clip-path: circle(50%);
-    line-height: 0;
-    transition: transform 0.15s ease;
-}
-.socialmedias_github:hover {
-    transform: scale(1.03) rotate(1deg);
-}
-.socialmedias_githubicon {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background-color: white;
+.div_socialmedias a img {
+	background: white;
 }
 
-/* discord */
-.socialmedias_discordwrapper {
-	animation: MoveDown10px 1s ease, FadeIn 1s ease;
-    width: 7.2rem;
-    height: 7.2rem;
-    margin-left: 1.45rem;
-    margin-top: 1.45rem;
-	filter: drop-shadow(0 0 25px #BBBBBB);
-}
-
-.socialmedias_discordwrapper button {
-    display: block;
-    width: 100%;
-    height: 100%;
-    line-height: 0;
-    clip-path: circle(50%);
-    transition: transform 0.15s ease;
-}
-
-.socialmedias_discordwrapper button:hover {
-    transform: scale(1.03) rotate(1deg);
-}
-
-.socialmedias_discordicon {
-    display: block;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-/* roblox */
-.socialmedias_robloxwrapper {
-    width: 7.2rem;
-    height: 7.2rem;
-    margin-top: 1.5rem;
-    margin-left: 1.5rem;
-    filter: drop-shadow(0 0 25px #BBBBBB);
-}
-.socialmedias_roblox {
-    animation: MoveDown10px 1s ease, FadeIn 1s ease;
-    display: block;
-    width: 100%;
-    height: 100%;
-    clip-path: circle(50%);
-    line-height: 0;
-    transition: transform 0.15s ease;
-}
-.socialmedias_roblox:hover {
-    transform: scale(1.03) rotate(1deg);
-}
-.socialmedias_robloxicon {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    background-color: white;
-}
-
-/*mikuhappy*/
 .mikuhappy1 {
-	animation: JaggedRotation 0.5s steps(1, end) infinite, FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 	position: absolute;
-	bottom: -0px;
-	right: 0px;
-	width: 30rem;
+	right: 0;
+	bottom: 0;
+	z-index: 3;
+	width: 1rem;
 	filter: drop-shadow(0 0 3px #000000);
-	z-index: 1234567890;
+	animation: JaggedRotation 0.5s steps(1, end) infinite, FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 }
 
-/*nowplaying*/
 .nowplaying {
-	animation: FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 	position: absolute;
-	font-size: 20px;
-	bottom: 20px;
 	right: 4.5rem;
+	bottom: 20px;
+	z-index: 3;
 	width: fit-content;
-	z-index: 1234567890;
+	font-size: calc(1.25 * var(--u));
 	line-height: 1;
+	animation: FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 }
 
 .mutebtn {
-	animation: FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 	position: absolute;
-	height: 30px;
-	width: 30px;
-	bottom: 15px;
 	right: 35px;
-	z-index: 1234567891;
+	bottom: 15px;
+	z-index: 4;
+	width: 30px;
+	height: 30px;
 	cursor: pointer;
+	animation: FadeIn 0.5s ease, MoveDown10px 0.25s ease;
 }
 
 .mutebtn img {
 	width: 100%;
 }
 
-
-/*mikusitting on textbox*/
 .mikusitting {
-	animation: MoveDown10px 1s ease, FadeIn 1s ease;
 	position: absolute;
-	width: 22rem;
-	top: 2rem;
-	left: 53rem;
-	filter: drop-shadow(0 0 2px #000000);
+	top: calc(2 * var(--u));
+	left: calc(53 * var(--u));
 	z-index: 1;
+	width: calc(22 * var(--u));
+	filter: drop-shadow(0 0 2px #000000);
+	animation: MoveDown10px 1s ease, FadeIn 1s ease;
 }
 
-/* textbox */
-.informationtextbox {
-	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
-	background: #eaffff;
+.div_informationtextbox {
 	position: absolute;
-	width: 25rem;
-	height: 45rem;
-	top: 22rem;
-	left: 56rem;
-	border-radius: 15px;
-	border-color: #000000;
+	top: calc(22 * var(--u));
+	left: calc(56 * var(--u));
+	width: calc(25 * var(--u));
+	height: calc(45 * var(--u));
 	border: 4px dashed #bae3e0;
+	border-radius: 15px;
+	background: #eaffff;
+	animation: MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 }
+
 .informationtextheading {
-	animation: IdleFloat 4s infinite cubic-bezier(0.3, 0.9, 0.9, 0.3), MoveDown10px 0.5s ease, FadeIn 0.5s ease;
-	font-size: 55px;
+	margin: calc(0.5 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u));
+	font-size: calc(3.4 * var(--u));
 	font-weight: 200;
 	filter: drop-shadow(0 0 3px #999999);
-	margin: 1rem;
-	margin-top: 0.5rem;
+	animation: IdleFloat 4s infinite cubic-bezier(0.3, 0.9, 0.9, 0.3), MoveDown10px 0.5s ease, FadeIn 0.5s ease;
 }
+
 .bluestar {
-	animation: Rotate 2s linear infinite;
+	position: absolute;
+	top: calc(0.8 * var(--u));
+	right: calc(0.8 * var(--u));
+	width: calc(4 * var(--u));
 	filter: drop-shadow(0 0 3px #999999);
-	position:absolute;
-	width: 4rem;
-	left: 76rem;
-	top: 23rem;
-}
-.bluestar2 {
 	animation: Rotate 2s linear infinite;
+}
+
+.bluestar2 {
+	position: absolute;
+	top: calc(1.3 * var(--u));
+	right: calc(1.3 * var(--u));
+	width: calc(3 * var(--u));
 	filter: drop-shadow(0 0 2px #aaffff);
-	position:absolute;
-	width: 3rem;
-	left: 76.5rem;
-	top: 23.5rem;
-	
+	animation: Rotate 2s linear infinite;
+}
+
+@media (min-width: 1101px) and (max-width: 1780px) {
+	.nowplaying {
+		right: auto;
+		left: calc(24 * var(--u) + 40px);
+	}
+
+	.mutebtn {
+		right: auto;
+		left: calc(24 * var(--u));
+	}
+}
+
+@media (max-width: 1100px) {
+	:root {
+		--u: min(2.4vw, 1rem);
+	}
+
+	body {
+		position: relative;
+		width: calc(41 * var(--u));
+		min-height: 100vh;
+		margin: 0 auto;
+		padding-bottom: 5rem;
+	}
+
+	.div_mikupfp {
+		margin-left: calc(3 * var(--u));
+	}
+
+	.div_socialmedias {
+		left: calc(7.5 * var(--u));
+	}
+
+	.nowplaying {
+		font-size: calc(1.6 * var(--u));
+	}
+
+	.mikusitting {
+		position: relative;
+		top: 0;
+		left: 0;
+		display: block;
+		width: calc(20 * var(--u));
+		margin-top: calc(7 * var(--u));
+		margin-left: calc(19 * var(--u));
+	}
+
+	.div_informationtextbox {
+		position: relative;
+		top: 0;
+		left: 0;
+		width: calc(37 * var(--u));
+		height: auto;
+		min-height: calc(30 * var(--u));
+		margin: calc(-1 * var(--u)) auto 0;
+	}
 }
