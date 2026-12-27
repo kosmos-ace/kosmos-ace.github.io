@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <!-- HEAD -->
 <head>
 	<title>acekosmos</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<link rel="icon" href="./favicon.png">
 	<link rel="stylesheet" href="./styles.css">
 	<script src="./main.js" defer></script>
@@ -18,64 +19,63 @@
 <!-- BODY -->
 <body>
 	<!-- song -->
-	<audio id="song" loop autoplay>
-		<source src="./audio/Triple Baka.mp3">
+	<audio id="Audio" loop autoplay>
+		<source src="./audio/TripleBaka.mp3">
 		<script>
-			document.getElementById("song").volume = 0.025;
+			document.getElementById("Audio").volume = 0.025;
 		</script>
 	</audio>
 
 	<!-- pfp and name-->
-	<div class="nameplate">
-		<div class="div_mikupfp">
+	<div class="ProfileWrapper">
+		<div class="ProfilePicture">
 			<a href="https://www.github.com/kosmos-ace" draggable="false">
-				<img class="mikupfp" src="./images/miku profile pic.png" draggable="false">
+				<img class="ProfilePictureImage" src="./images/pfp.png" draggable="false">
 			</a>
 		</div>
-		<div class="div_nameAndDescription">
+		<div class="Username">
 			<h1>ace</h1>
 			<h2>@acekosmos</h2>
 		</div>
 	</div>
 
 	<!-- social medias -->
-	<div class="socialmedias">
-		<div class="socialmedias_githubwrapper">
-			<a href="https://github.com/kosmos-ace" class="socialmedias_github" draggable="false">
-				<img class="socialmedias_githubicon" src="./images/githubicon.png" draggable="false">
+	<div class="SocialMedias">
+		<div class="GithubWrapper">
+			<a class="GithubLink" href="https://github.com/kosmos-ace" draggable="false">
+				<img class="GithubImg" src="./images/githubicon.png" draggable="false">
 			</a>
 		</div>
 
-		<div class="socialmedias_discordwrapper">
-			<button id="discordButton" onclick="CopyDiscordUsername();">
-				<img class="socialmedias_discordicon" src="./images/discordicon.png" draggable="false">
+		<div class="DiscordWrapper">
+			<button id="DiscordButton" onclick="CopyDiscordUsername();">
+				<img class="DiscordImg" src="./images/discordicon.png" draggable="false">
 			</button>
 		</div>
 
-		<div class="socialmedias_robloxwrapper">
-			<a href="https://www.roblox.com/users/7238237009/profile" class="socialmedias_roblox" draggable="false">
-				<img class="socialmedias_robloxicon" src="./images/robloxicon.png" draggable="false">
+		<div class="RobloxWrapper">
+			<a class="RobloxLink" href="https://www.roblox.com/users/7238237009/profile" draggable="false">
+				<img class="RobloxImg" src="./images/robloxicon.png" draggable="false">
 			</a>
 		</div>
 	</div>
-	<div class="socialmedias_circle"></div>
 
 	<!-- miku happy bottom right w/ song-->
-	<img class="mikuhappy1" src="./images/mikuhappy1.png" draggable="false">
-	<button class="mutebtn" onclick="MuteButton();">
-		<img id="mutebtnimg" src="./images/Mute_Icon.png">
+	<img class="MikuHappy" src="./images/MikuHappy.png" draggable="false">
+	<button class="MuteButton" onclick="MuteButton();">
+		<img id="MuteButtonImg" src="./images/Mute_Icon.png">
 	</button>
-	<h1 class="nowplaying">now playing: Triple Baka (LamazeP)</h1>
+	<h1 class="NowPlaying">now playing: Triple Baka (LamazeP)</h1>
 
 	<!-- miku sitting - above textbox -->
-	<img class="mikusitting" src="./images/mikusitting2.png" draggable="false">
+	<img class="MikuSittingTextbox" src="./images/MikuSitting.png" draggable="false">
 
 	<!-- textbox -->
-	<div class="informationtextbox">
-		<h1 class="informationtextheading">about me!</h1>
+	<div class="AboutMeTextbox">
+		<h1 class="AboutMeTextboxHeading">about me!</h1>
 	</div>
-	<img class="bluestar" src="./images/blue star1.png">
-	<img class="bluestar2" src="./images/blue star1.png">
+	<img class="BlueStar" src="./images/BlueStar.png">
+	<img class="BlueStar2" src="./images/BlueStar.png">
 
 </body>
 <!-- BODY -->

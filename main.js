@@ -34,8 +34,8 @@ console.log(`⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀�
 `);
 
 // audio check //
-let audio = document.getElementById("song");
-let buttonIcon = document.getElementById("mutebtnimg");
+let audio = document.getElementById("Audio");
+let buttonIcon = document.getElementById("MuteButtonImg");
 
 function updateButtonIcon() {
 	buttonIcon.src = (audio.paused || audio.muted)
